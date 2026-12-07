@@ -1,0 +1,9 @@
+# macOS
+.DS_Store
+
+# Sensitive files
+.env
+.env.*
+*.ovpn
+*.pem
+*.key
