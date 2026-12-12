@@ -1,0 +1,8 @@
+{
+  "markdown.copyFiles.destination": {
+    "/portswigger/**/*": "assets/${documentBaseName/([0-9]+)-.*/$1/}/"
+  },
+  "markdown.copyFiles.overwriteBehavior": "nameIncrementally",
+  "markdown.updateLinksOnFileMove.enabled": "always",
+  "markdown.validate.enabled": true
+}
