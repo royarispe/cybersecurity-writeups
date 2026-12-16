@@ -7,7 +7,7 @@
 | Dificultad | PRACTITIONER |
 | Estado | Solved |
 | Herramientas | Burpsuite |
-| Laboratorio | [Enlace al laboratorio](https://portswigger.net/web-security/sql-injection/union-attacks/lab-determine-number-of-columns?utm_source=chatgpt.com) |
+| Laboratorio | [Enlace al laboratorio](https://portswigger.net/web-security/sql-injection/union-attacks/lab-determine-number-of-columns) |
 
 ## 1. Contexto
 
