@@ -1,8 +1,11 @@
 {
-  "markdown.copyFiles.destination": {
-    "/portswigger/**/*": "assets/${documentBaseName/([0-9]+)-.*/$1/}/"
-  },
-  "markdown.copyFiles.overwriteBehavior": "nameIncrementally",
-  "markdown.updateLinksOnFileMove.enabled": "always",
-  "markdown.validate.enabled": true
+    "markdown.copyFiles.destination": {
+        "/portswigger/**/*": "assets/${documentBaseName/([0-9]+)-.*/$1/}/",
+        "/hacker101/**/*": "assets/",
+        "/hackthebox/**/*": "assets/",
+        "/offsec/**/*": "assets/"
+    },
+    "markdown.copyFiles.overwriteBehavior": "nameIncrementally",
+    "markdown.updateLinksOnFileMove.enabled": "always",
+    "markdown.validate.enabled": true
 }

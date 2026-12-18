@@ -214,23 +214,64 @@ Ahora si, en el view-source encontramos la flag que estaba escondida dentro del 
 
 #### Vulnerabilidad identificada
 
-`Information Disclosure` dado que el Warning revela información de la estructura interna del servidor.
+- `Information Disclosure` dado que el Warning revela información de la estructura interna del servidor.
 
-`Source Code Disclosure` exposición del código fuente de la aplicación.
+- `Source Code Disclosure` exposición del código fuente de la aplicación.
 
-`Insecure File Inclusion` podría ser dado que existe a inclusión de archivos inseguros por el uso del include().
+- `Insecure File Inclusion` podría ser dado que existe a inclusión de archivos inseguros por el uso del include().
 
-`Stored PHP Code Injection` Como un XSS donde guardé código malicioso a nivel del servidor php que cada vez que entre se va a poder ver la flag.
+- `Stored PHP Code Injection` Como un XSS donde guardé código malicioso a nivel del servidor php que cada vez que entre se va a poder ver la flag. `<?php ?>`
 
-`PHP Code Injection` dado que reutilizamos la idea de correr <?php ?>
-
-`Broken Access Control` dado que seguimos usando el admin en este caso para pasar el comentario.
+- `Broken Access Control` dado que seguimos usando el admin en este caso para pasar el comentario.
 
 ## 5. Resultado final
 
+![alt text](assets/image-29.png)
+
+Se logró obtener las 3 flags del desafío, identificando distintas
+vulnerabilidades y comprendiendo cómo al combinarlas podemos
+aumentar su impacto.
+
 ## 6. Aprendizajes
 
+- Comprendí mejor la diferencia entre la inyección de código del
+  lado del cliente y del lado del servidor.
+- Aprendí a aprovechar la información que nos brindan los mensajes
+  de error para comprender la estructura interna de una aplicación.
+- No alcanza con implementar una autenticación si no se validan
+  los permisos en cada funcionalidad protegida.
+- Comprendí cómo distintas vulnerabilidades pueden complementarse
+  entre sí y aumentar su impacto.
+- La importancia de investigar y entender cómo funciona la aplicación
+  por detrás, en lugar de simplemente probar cosas al azar.
+- Desde el punto de vista del desarrollo, comprendí la importancia
+  de no confiar en los datos que vienen del usuario ni asumir que
+  seguirá el flujo previsto de la aplicación.
+
 ## 7. Medidas de prevención
+
+Para ayudar a Cody a que su blog sea más seguro, considero que
+debería realizar los siguientes cambios:
+
+- **Code Injection:** tratar los comentarios que envían los usuarios
+  únicamente como texto, evitando que puedan ser interpretados
+  como código PHP.
+
+- **Broken Access Control:** validar desde el backend que el usuario
+  esté autenticado y tenga permisos de administrador antes de
+  permitirle acceder a cualquiera de las funcionalidades del panel.
+
+- **Information Disclosure:** evitar desplegar los mensajes de error
+  de PHP directamente en la web. Mostrar mensajes genéricos al
+  usuario y guardar los detalles técnicos en los logs del servidor.
+
+- **Insecure File Inclusion:** definir una lista de archivos permitidos
+  (allowlist), en lugar de utilizar directamente el valor del
+  parámetro `page` para determinar qué archivo incluir.
+
+- **Principio de mínimo privilegio:** limitar los permisos de la
+  aplicación sobre el sistema de archivos a los estrictamente
+  necesarios para su funcionamiento.
 
 ## 8. Referencias
 
@@ -239,3 +280,4 @@ Ahora si, en el view-source encontramos la flag que estaba escondida dentro del 
 - [W3School PHP](https://www.w3schools.com/php/php_syntax.asp)
 - [PHP option/info](https://www.php.net/manual/en/ref.info.php)
 - [file](https://www.php.net/manual/es/function.file.php)
+- [readfile()](https://www.php.net/manual/es/function.readfile.php)
